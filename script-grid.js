@@ -224,15 +224,15 @@ const sections = [
 let activeDetailPanel = null;
 
 const grid = document.createElement("div");
-grid.className = "grid-container";
+grid.className = "Leistung_2026_grid-container";
 
 sections.forEach((sec, sectionIndex) => {
   const sectionDiv = document.createElement("div");
-  sectionDiv.className = "grid-section";
+  sectionDiv.className = "Leistung_2026_grid-section";
   sectionDiv.dataset.sectionIndex = sectionIndex;
 
   const title = document.createElement("div");
-  title.className = "grid-title";
+  title.className = "Leistung_2026_grid-title";
   title.textContent = sec.title;
   sectionDiv.appendChild(title);
 
@@ -260,10 +260,10 @@ sections.forEach((sec, sectionIndex) => {
 
 // Detail Panel als Teil des Grids erstellen und direkt hinzufügen
 const detailPanel = document.createElement("div");
-detailPanel.className = "detail-panel";
+detailPanel.className = "Leistung_2026_detail-panel";
 detailPanel.innerHTML = `
-  <button class="detail-close">×</button>
-  <div class="detail-content"></div>
+  <button class="Leistung_2026_detail-close">×</button>
+  <div class="Leistung_2026_detail-content"></div>
 `;
 
 // Detail-Panel direkt ins Grid einfügen (bleibt immer an fester Position)
@@ -273,10 +273,10 @@ document.body.appendChild(grid);
 
 function createAccordion(card, sectionIndex, cardIndex) {
   const acc = document.createElement("div");
-  acc.className = "accordion";
+  acc.className = "Leistung_2026_accordion";
 
   const header = document.createElement("div");
-  header.className = "accordion-header";
+  header.className = "Leistung_2026_accordion-header";
   header.innerHTML = `${card.title} <span>&#9662;</span>`;
 
   acc.appendChild(header);
@@ -292,10 +292,10 @@ function createAccordion(card, sectionIndex, cardIndex) {
 // Kategorie-Divider für Premium-Bereich - Option C: Einfache Linie mit Text
 function createCategoryDividerLine() {
   const divider = document.createElement("div");
-  divider.className = "category-divider-line";
+  divider.className = "Leistung_2026_category-divider-line";
 
   const title = document.createElement("div");
-  title.className = "category-title";
+  title.className = "Leistung_2026_category-title";
   title.textContent = "Betriebsspezifische Betreuung";
 
   divider.appendChild(title);
@@ -305,10 +305,10 @@ function createCategoryDividerLine() {
 // Kategorie-Accordion für Premium-Bereich
 function createCategoryAccordion(card, sectionIndex, cardIndex) {
   const acc = document.createElement("div");
-  acc.className = "category-accordion";
+  acc.className = "Leistung_2026_category-accordion";
 
   const header = document.createElement("div");
-  header.className = "category-accordion-header";
+  header.className = "Leistung_2026_category-accordion-header";
   header.innerHTML = `${card.title} <span>&#9662;</span>`;
 
   acc.appendChild(header);
@@ -322,29 +322,29 @@ function createCategoryAccordion(card, sectionIndex, cardIndex) {
 }
 
 function openDetailPanel(card, sectionIndex) {
-  const gridContainer = document.querySelector(".grid-container");
-  const detailPanel = document.querySelector(".detail-panel");
-  const detailContent = document.querySelector(".detail-content");
+  const gridContainer = document.querySelector(".Leistung_2026_grid-container");
+  const detailPanel = document.querySelector(".Leistung_2026_detail-panel");
+  const detailContent = document.querySelector(".Leistung_2026_detail-content");
 
   // Aktive Klasse zu richtigem Grid-Element hinzufügen
-  document.querySelectorAll(".grid-section").forEach((section, index) => {
-    section.classList.toggle("active", index === sectionIndex);
-    section.classList.toggle("disabled", index !== sectionIndex);
+  document.querySelectorAll(".Leistung_2026_grid-section").forEach((section, index) => {
+    section.classList.toggle("Leistung_2026_active", index === sectionIndex);
+    section.classList.toggle("Leistung_2026_disabled", index !== sectionIndex);
   });
 
   // Grid in Detail-Mode versetzen
-  gridContainer.classList.add("detail-mode", `active-${sectionIndex}`);
+  gridContainer.classList.add("Leistung_2026_detail-mode", `active-${sectionIndex}`);
 
   // Detail-Inhalt generieren
   detailContent.innerHTML = `
-    <div class="detail-title">${card.detailTitle || card.title}</div>
-    <div class="detail-text">${card.text}</div>
-    <div class="detail-image">${card.image}</div>
-    <div class="detail-features">
+    <div class="Leistung_2026_detail-title">${card.detailTitle || card.title}</div>
+    <div class="Leistung_2026_detail-text">${card.text}</div>
+    <div class="Leistung_2026_detail-image">${card.image}</div>
+    <div class="Leistung_2026_detail-features">
       ${card.features
         .map(
           (feature) => `
-        <div class="feature-card">${feature}</div>
+        <div class="Leistung_2026_feature-card">${feature}</div>
       `
         )
         .join("")}
@@ -352,29 +352,29 @@ function openDetailPanel(card, sectionIndex) {
   `;
 
   // Detail-Panel aktivieren
-  detailPanel.classList.add("active");
+  detailPanel.classList.add("Leistung_2026_active");
 
   // Close-Button Event
-  const closeBtn = document.querySelector(".detail-close");
+  const closeBtn = document.querySelector(".Leistung_2026_detail-close");
   closeBtn.onclick = closeDetailPanel;
 
   activeDetailPanel = { sectionIndex };
 }
 
 function closeDetailPanel() {
-  const gridContainer = document.querySelector(".grid-container");
-  const detailPanel = document.querySelector(".detail-panel");
+  const gridContainer = document.querySelector(".Leistung_2026_grid-container");
+  const detailPanel = document.querySelector(".Leistung_2026_detail-panel");
 
   // Grid-Container zurücksetzen
-  gridContainer.className = "grid-container";
+  gridContainer.className = "Leistung_2026_grid-container";
 
   // Alle Grid-Sections zurücksetzen
-  document.querySelectorAll(".grid-section").forEach((section) => {
-    section.classList.remove("active", "disabled");
+  document.querySelectorAll(".Leistung_2026_grid-section").forEach((section) => {
+    section.classList.remove("Leistung_2026_active", "Leistung_2026_disabled");
   });
 
   // Detail-Panel deaktivieren
-  detailPanel.classList.remove("active");
+  detailPanel.classList.remove("Leistung_2026_active");
 
   activeDetailPanel = null;
 }
