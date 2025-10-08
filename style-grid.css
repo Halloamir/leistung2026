@@ -49,6 +49,7 @@ html {
 
 body {
   background: linear-gradient(135deg, #f0f4f8 0%, #e8f0fe 50%, #f7fafc 100%);
+  /* background-image: url(https://www.arbeitsmedizin.de/files/waz/images/arbeitskollege-mit-tablet.jpg); */
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-main);
@@ -113,15 +114,14 @@ body::before {
 
 /* Detail Mode Layout */
 .Leistung_2026_grid-container.Leistung_2026_detail-mode {
+  position: relative;
   grid-template-columns: 1fr 2fr;
   gap: var(--gap);
 }
 
-.Leistung_2026_grid-container.Leistung_2026_detail-mode .Leistung_2026_grid-section:not(.Leistung_2026_active) {
-  opacity: 0;
-  transform: scale(0.95);
-  pointer-events: none;
-  transition: var(--transition);
+.Leistung_2026_grid-container.Leistung_2026_detail-mode
+  .Leistung_2026_grid-section:not(.Leistung_2026_active) {
+  display: none;
 }
 
 /* Grid Positioning */
@@ -138,29 +138,31 @@ body::before {
   grid-row: 1;
 }
 
-.Leistung_2026_grid-container.Leistung_2026_detail-mode .Leistung_2026_grid-section.Leistung_2026_active {
+.Leistung_2026_grid-container.Leistung_2026_detail-mode
+  .Leistung_2026_grid-section.Leistung_2026_active {
   grid-column: 1;
   grid-row: 1;
 }
 
-.Leistung_2026_grid-container.Leistung_2026_detail-mode .Leistung_2026_detail-panel {
+.Leistung_2026_grid-container.Leistung_2026_detail-mode
+  .Leistung_2026_detail-panel {
   grid-column: 2;
   grid-row: 1;
 }
 
-/* Specific Active States */
-.Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0 .Leistung_2026_grid-section:nth-child(1),
-.Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1 .Leistung_2026_grid-section:nth-child(2),
-.Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2 .Leistung_2026_grid-section:nth-child(3) {
-  grid-column: 1 !important;
+/* Detail Panel - Right Side Layout */
+.Leistung_2026_grid-container.Leistung_2026_detail-mode
+  .Leistung_2026_detail-panel {
+  grid-column: 2 !important;
   grid-row: 1 !important;
 }
 
-.Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0 .Leistung_2026_detail-panel,
-.Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1 .Leistung_2026_detail-panel,
-.Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2 .Leistung_2026_detail-panel {
-  grid-column: 2 !important;
+/* Active Grid Section - Left Side Layout */
+.Leistung_2026_grid-container.Leistung_2026_detail-mode
+  .Leistung_2026_grid-section.Leistung_2026_active {
+  grid-column: 1 !important;
   grid-row: 1 !important;
+  display: flex !important;
 }
 
 /* =================
@@ -370,8 +372,9 @@ body::before {
 }
 
 /* Detail Panel wird nur im Detail-Mode angezeigt */
-.Leistung_2026_grid-container.Leistung_2026_detail-mode .Leistung_2026_detail-panel {
-  display: flex;
+.Leistung_2026_grid-container.Leistung_2026_detail-mode
+  .Leistung_2026_detail-panel {
+  display: flex !important;
 }
 
 .Leistung_2026_detail-panel.Leistung_2026_active {
@@ -441,7 +444,16 @@ body::before {
 .Leistung_2026_detail-image {
   width: 100%;
   height: 320px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background-image: linear-gradient(
+      rgba(20, 33, 43, 0.6),
+      rgba(20, 33, 43, 0.6)
+    ),
+    /* Overlayfarbe */
+      url(https://www.arbeitsmedizin.de/files/waz/images/arbeitskollege-mit-tablet.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   border-radius: var(--card-radius);
   border: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
@@ -559,42 +571,54 @@ body::before {
   }
 
   /* Detail Panel Mobile Ordering */
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0 .Leistung_2026_grid-section:nth-child(1) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0
+    .Leistung_2026_grid-section:nth-child(1) {
     order: 1;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0 .Leistung_2026_detail-panel {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0
+    .Leistung_2026_detail-panel {
     order: 2;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0 .Leistung_2026_grid-section:nth-child(2) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0
+    .Leistung_2026_grid-section:nth-child(2) {
     order: 3;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0 .Leistung_2026_grid-section:nth-child(3) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-0
+    .Leistung_2026_grid-section:nth-child(3) {
     order: 4;
   }
 
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1 .Leistung_2026_grid-section:nth-child(1) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1
+    .Leistung_2026_grid-section:nth-child(1) {
     order: 1;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1 .Leistung_2026_grid-section:nth-child(2) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1
+    .Leistung_2026_grid-section:nth-child(2) {
     order: 2;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1 .Leistung_2026_detail-panel {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1
+    .Leistung_2026_detail-panel {
     order: 3;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1 .Leistung_2026_grid-section:nth-child(3) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-1
+    .Leistung_2026_grid-section:nth-child(3) {
     order: 4;
   }
 
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2 .Leistung_2026_grid-section:nth-child(1) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2
+    .Leistung_2026_grid-section:nth-child(1) {
     order: 1;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2 .Leistung_2026_grid-section:nth-child(2) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2
+    .Leistung_2026_grid-section:nth-child(2) {
     order: 2;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2 .Leistung_2026_grid-section:nth-child(3) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2
+    .Leistung_2026_grid-section:nth-child(3) {
     order: 3;
   }
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2 .Leistung_2026_detail-panel {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode.active-2
+    .Leistung_2026_detail-panel {
     order: 4;
   }
 
@@ -608,7 +632,8 @@ body::before {
     min-height: auto;
   }
 
-  .Leistung_2026_grid-container.Leistung_2026_detail-mode .Leistung_2026_grid-section:not(.Leistung_2026_active) {
+  .Leistung_2026_grid-container.Leistung_2026_detail-mode
+    .Leistung_2026_grid-section:not(.Leistung_2026_active) {
     opacity: 1;
     transform: none;
     pointer-events: all;
