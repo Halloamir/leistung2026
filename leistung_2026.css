@@ -1,17 +1,11 @@
-/* ===========================
-   LIQUID GLASS DESIGN SYSTEM
-   iOS 26 Inspired Interface
-   =========================== */
+﻿@import url("https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700&display=swap");
 
-@import url("https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700&display=swap");
-
-/* =============
-   CSS VARIABLES
-   ============= */
 :root {
   /* Colors */
   --primary: #77a4b2;
+  --primary-light: #a9c4cd;
   --secondary: #14212b;
+  --accent: #f8a57c;
   --text: #374151;
   --text-light: #6b7280;
   --white: #ffffff;
@@ -49,7 +43,6 @@ html {
 
 body {
   background: linear-gradient(135deg, #f0f4f8 0%, #e8f0fe 50%, #f7fafc 100%);
-  /* background-image: url(https://www.arbeitsmedizin.de/files/waz/images/arbeitskollege-mit-tablet.jpg); */
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-main);
@@ -255,8 +248,8 @@ body::before {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-radius: calc(var(--card-radius) * 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: calc(var(--card-radius) * 2);
+  border: 2px solid rgb(255, 255, 255);
   box-shadow: 0 4px 12px rgba(20, 33, 43, 0.08);
   margin-bottom: 0.25rem;
   overflow: hidden;
@@ -290,6 +283,20 @@ body::before {
 
 .Leistung_2026_accordion:hover::after {
   left: 100%;
+}
+
+/* Active State für Accordion */
+.Leistung_2026_accordion.Leistung_2026_accordion_active {
+  background: rgba(119, 164, 178, 0.2);
+  border-color: var(--primary);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(119, 164, 178, 0.3), var(--glow-primary);
+}
+
+.Leistung_2026_accordion.Leistung_2026_accordion_active .Leistung_2026_accordion-header {
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
 }
 
 .Leistung_2026_accordion-header {
@@ -332,7 +339,7 @@ body::before {
 }
 
 .Leistung_2026_accordion-header:hover {
-  background: linear-gradient(135deg, var(--primary), rgba(119, 164, 178, 0.8));
+  background: var(--primary);
   color: #fff;
   font-weight: 900;
   font-size: 1rem;
@@ -344,7 +351,7 @@ body::before {
 }
 
 .Leistung_2026_accordion:hover .Leistung_2026_accordion-header span {
-  transform: rotate(180deg);
+  transform: rotate(-90deg);
 }
 
 /* =================
@@ -673,10 +680,6 @@ body::before {
   }
 }
 
-/* =================
-   BETRIEBSSPEZIFISCHE BETREUUNG - 3 DESIGN OPTIONEN
-   ================= */
-
 /* ====================================
    CATEGORY DIVIDER - EINFACHE LINIE
    ==================================== */
@@ -705,7 +708,7 @@ body::before {
   background: var(--primary);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-radius: calc(var(--card-radius) * 0.8);
+  border-radius: calc(var(--card-radius) * 2);
   border: 1px solid rgba(119, 164, 178, 0.2);
   box-shadow: 0 4px 16px rgba(119, 164, 178, 0.1);
   margin-bottom: 0.25rem;
@@ -741,6 +744,20 @@ body::before {
 
 .Leistung_2026_category-accordion:hover::after {
   left: 100%;
+}
+
+/* Active State für Category Accordion */
+.Leistung_2026_category-accordion.Leistung_2026_accordion_active {
+  background: rgba(119, 164, 178, 0.3);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(119, 164, 178, 0.4), var(--glow-primary);
+}
+
+.Leistung_2026_category-accordion.Leistung_2026_accordion_active .Leistung_2026_category-accordion-header {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text);
+  font-weight: 600;
 }
 
 .Leistung_2026_category-accordion-header {

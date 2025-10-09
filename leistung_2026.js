@@ -1,4 +1,4 @@
-// Dynamisches Grid-Layout mit Animationen und Detail-Panel
+﻿// Dynamisches Grid-Layout mit Animationen und Detail-Panel
 const sections = [
   {
     title: "Arbeitsmedizin",
@@ -217,11 +217,12 @@ const sections = [
         ],
       },
     ],
-    premiumCards: [], // BGF hat erstmal keine Premium-Cards
+    premiumCards: [],
   },
 ];
 
 let activeDetailPanel = null;
+let activeAccordion = null;
 
 const grid = document.createElement("div");
 grid.className = "Leistung_2026_grid-container";
@@ -241,7 +242,6 @@ sections.forEach((sec, sectionIndex) => {
     sectionDiv.appendChild(accordion);
   });
 
-  // Premium Cards hinzufügen (Option C: Einfache Linie mit Text)
   if (sec.premiumCards && sec.premiumCards.length > 0) {
     const categoryDividerLine = createCategoryDividerLine();
     sectionDiv.appendChild(categoryDividerLine);
@@ -258,7 +258,6 @@ sections.forEach((sec, sectionIndex) => {
   grid.appendChild(sectionDiv);
 });
 
-// Detail Panel als Teil des Grids erstellen und direkt hinzufügen
 const detailPanel = document.createElement("div");
 detailPanel.className = "Leistung_2026_detail-panel";
 detailPanel.innerHTML = `
@@ -266,7 +265,6 @@ detailPanel.innerHTML = `
   <div class="Leistung_2026_detail-content"></div>
 `;
 
-// Detail-Panel direkt ins Grid einfügen (bleibt immer an fester Position)
 grid.appendChild(detailPanel);
 
 document.body.appendChild(grid);
@@ -277,19 +275,19 @@ function createAccordion(card, sectionIndex, cardIndex) {
 
   const header = document.createElement("div");
   header.className = "Leistung_2026_accordion-header";
-  header.innerHTML = `${card.title} <span>&#9662;</span>`;
+  header.innerHTML = `${card.title} <span style="font-size: 1.2em;">&#9662;</span>`;
 
   acc.appendChild(header);
 
   header.onclick = (e) => {
     e.stopPropagation();
+    setActiveAccordion(acc);
     openDetailPanel(card, sectionIndex);
   };
 
   return acc;
 }
 
-// Kategorie-Divider für Premium-Bereich - Option C: Einfache Linie mit Text
 function createCategoryDividerLine() {
   const divider = document.createElement("div");
   divider.className = "Leistung_2026_category-divider-line";
@@ -302,23 +300,36 @@ function createCategoryDividerLine() {
   return divider;
 }
 
-// Kategorie-Accordion für Premium-Bereich
 function createCategoryAccordion(card, sectionIndex, cardIndex) {
   const acc = document.createElement("div");
   acc.className = "Leistung_2026_category-accordion";
 
   const header = document.createElement("div");
   header.className = "Leistung_2026_category-accordion-header";
-  header.innerHTML = `${card.title} <span>&#9662;</span>`;
+  header.innerHTML = `${card.title} <span style="font-size: 1.2em;">&#9662;</span>`;
 
   acc.appendChild(header);
 
   header.onclick = (e) => {
     e.stopPropagation();
+    setActiveAccordion(acc);
     openDetailPanel(card, sectionIndex);
   };
 
   return acc;
+}
+
+function setActiveAccordion(accordionElement) {
+  document
+    .querySelectorAll(
+      ".Leistung_2026_accordion, .Leistung_2026_category-accordion"
+    )
+    .forEach((acc) => {
+      acc.classList.remove("Leistung_2026_accordion_active");
+    });
+
+  accordionElement.classList.add("Leistung_2026_accordion_active");
+  activeAccordion = accordionElement;
 }
 
 function openDetailPanel(card, sectionIndex) {
@@ -326,18 +337,25 @@ function openDetailPanel(card, sectionIndex) {
   const detailPanel = document.querySelector(".Leistung_2026_detail-panel");
   const detailContent = document.querySelector(".Leistung_2026_detail-content");
 
-  // Aktive Klasse zu richtigem Grid-Element hinzufügen
-  document.querySelectorAll(".Leistung_2026_grid-section").forEach((section, index) => {
-    section.classList.toggle("Leistung_2026_active", index === sectionIndex);
-    section.classList.toggle("Leistung_2026_disabled", index !== sectionIndex);
-  });
+  document
+    .querySelectorAll(".Leistung_2026_grid-section")
+    .forEach((section, index) => {
+      section.classList.toggle("Leistung_2026_active", index === sectionIndex);
+      section.classList.toggle(
+        "Leistung_2026_disabled",
+        index !== sectionIndex
+      );
+    });
 
-  // Grid in Detail-Mode versetzen
-  gridContainer.classList.add("Leistung_2026_detail-mode", `active-${sectionIndex}`);
+  gridContainer.classList.add(
+    "Leistung_2026_detail-mode",
+    `active-${sectionIndex}`
+  );
 
-  // Detail-Inhalt generieren
   detailContent.innerHTML = `
-    <div class="Leistung_2026_detail-title">${card.detailTitle || card.title}</div>
+    <div class="Leistung_2026_detail-title">${
+      card.detailTitle || card.title
+    }</div>
     <div class="Leistung_2026_detail-text">${card.text}</div>
     <div class="Leistung_2026_detail-image">${card.image}</div>
     <div class="Leistung_2026_detail-features">
@@ -351,10 +369,8 @@ function openDetailPanel(card, sectionIndex) {
     </div>
   `;
 
-  // Detail-Panel aktivieren
   detailPanel.classList.add("Leistung_2026_active");
 
-  // Close-Button Event
   const closeBtn = document.querySelector(".Leistung_2026_detail-close");
   closeBtn.onclick = closeDetailPanel;
 
@@ -365,18 +381,31 @@ function closeDetailPanel() {
   const gridContainer = document.querySelector(".Leistung_2026_grid-container");
   const detailPanel = document.querySelector(".Leistung_2026_detail-panel");
 
-  // Grid-Container zurücksetzen
   gridContainer.className = "Leistung_2026_grid-container";
 
-  // Alle Grid-Sections zurücksetzen
-  document.querySelectorAll(".Leistung_2026_grid-section").forEach((section) => {
-    section.classList.remove("Leistung_2026_active", "Leistung_2026_disabled");
-  });
+  document
+    .querySelectorAll(".Leistung_2026_grid-section")
+    .forEach((section) => {
+      section.classList.remove(
+        "Leistung_2026_active",
+        "Leistung_2026_disabled"
+      );
+    });
+
+  // Alle Accordions zurücksetzen
+  document
+    .querySelectorAll(
+      ".Leistung_2026_accordion, .Leistung_2026_category-accordion"
+    )
+    .forEach((acc) => {
+      acc.classList.remove("Leistung_2026_accordion_active");
+    });
 
   // Detail-Panel deaktivieren
   detailPanel.classList.remove("Leistung_2026_active");
 
   activeDetailPanel = null;
+  activeAccordion = null;
 }
 
 // Event-Listener für Escape-Taste
